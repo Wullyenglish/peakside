@@ -1,0 +1,36 @@
+/* Eingang: die Talstation bei Nacht. Farben und Schrift wie auf der Seite dahinter. */
+@font-face { font-family: "Peakside Sans"; src: url("schrift/peakside-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Peakside Sans"; src: url("schrift/peakside-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root { --t-oben: #0E1C38; --t-unten: #1F3C70; --t-fern: #2B4880; --t-schnee: #C9D6EE; --t-schrift: #EDF2FA; --t-seil: #8EA4CC; --t-dunkel: #14213A; --t-lampe: #FFD98A; color-scheme: dark; }
+:root[data-zeit="tag"] { --t-oben: #8FBCE6; --t-unten: #DCEAF6; --t-fern: #C2D5E8; --t-schnee: #FFFFFF; --t-schrift: #14213A; --t-seil: #5D6F8C; --t-lampe: #FFF3D1; color-scheme: light; }
+body { margin: 0; background: var(--t-oben); }
+.tor, .tor * { box-sizing: border-box; }
+.tor { position: fixed; inset: 0; z-index: 100; overflow: hidden auto; background: linear-gradient(var(--t-oben), var(--t-unten) 72%); color: var(--t-schrift); font: 400 19px/1.5 "Peakside Sans", "Segoe UI", Arial, sans-serif; transition: opacity .6s; }
+.tor.offen { opacity: 0; pointer-events: none; }
+.tor [hidden] { display: none; }
+.tor p, .tor h1 { margin: 0; }
+.tor :focus-visible { outline: 3px solid #FFC94D; outline-offset: 2px; }
+
+.tor-hang { position: fixed; inset: 0; pointer-events: none; }
+.tor-hang svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.tor-hang .fern { fill: var(--t-fern); } .tor-hang .nah { fill: var(--t-schnee); }
+.tor-hang .haus { fill: var(--t-dunkel); } .tor-hang .fenster { fill: var(--t-lampe); }
+.tor-hang .stern { fill: #EDF2FA; } [data-zeit="tag"] .tor-hang .stern { display: none; }
+.tor-hang .lampe { fill: var(--t-seil); transition: fill .25s; } .tor-hang .lampe.an { fill: #FFC94D; }
+.tor-hang .seil path { fill: none; stroke: var(--t-seil); stroke-width: 1.8; } .tor-hang .seil .mast { stroke-width: 3.5; stroke-linecap: round; }
+.tor-hang .kabine { position: absolute; left: 0; top: 0; transform-origin: 50% 5%; will-change: transform; } .tor-hang .kabine svg { position: static; display: block; width: 100%; height: 100%; }
+
+.tor-innen { position: relative; padding: clamp(34px, 9vh, 96px) clamp(18px, 6vw, 110px) 46vh; }
+.tor h1 { width: clamp(210px, 24vw, 370px); font-size: 0; line-height: 0; } .tor h1 svg { display: block; width: 100%; }
+.tor form { width: min(430px, 100%); margin-top: clamp(26px, 6vh, 58px); }
+.tor label { display: block; margin-bottom: 7px; font-weight: 700; }
+.tor-feld { display: flex; }
+.tor-feld input { flex: 1; min-width: 0; height: 50px; padding: 0 14px; border: 0; border-radius: 3px 0 0 3px; background: #fff; color: #14213A; font: inherit; }
+.tor button { border: 0; font: inherit; cursor: pointer; }
+.tor-los { height: 50px; padding: 0 20px; border-radius: 0 3px 3px 0; background: #FFC94D; color: #14213A; font-weight: 700 !important; } .tor-los:hover { background: #FFD979; }
+.tor-los:disabled { cursor: default; }
+.tor-zeigen { margin-top: 8px; padding: 4px 0; background: none; color: inherit; font-size: 17px !important; text-decoration: underline; text-underline-offset: .2em; }
+.tor-meldung { min-height: 1.5em; margin-top: 6px !important; font-weight: 700; }
+.tor-fahrt { margin-top: clamp(26px, 6vh, 58px) !important; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .tor { transition: none; } }
