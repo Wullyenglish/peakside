@@ -136,7 +136,7 @@ async function aufschliessen(passwort, { salz, runden, huelle }) {
 }
 
 async function holen(datei, melden) {
-  const antwort = await fetch(datei)
+  const antwort = await fetch(datei, datei === 'd/inhalt' ? { cache: 'no-cache' } : undefined)   // das Verzeichnis immer frisch holen, sonst zeigt der Browser nach einem Hochladen noch den alten Stand
   if (!antwort.ok) throw new Error(`${datei}: ${antwort.status}`)
   const teile = []
   let da = 0
